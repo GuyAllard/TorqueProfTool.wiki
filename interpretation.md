@@ -27,4 +27,7 @@ As the engine cannot perform multiple ticks per frame, this tells us that the si
   
 ### 2) Rendering branch  
 
+Looking at the rendering branch of the call graph, 3/4 of the cpu time was spent in functions descended from Scene_renderObjects.  
+![scene_renderObjects](images/renderObjects.png)  
+
 
