@@ -19,4 +19,4 @@ This is interesting, as we see that the number of simulation ticks and the numbe
   
 As the engine cannot perform multiple ticks per frame, this tells us that the simulation would not tick at the intended frequency if it is delayed by rendering.  
   
-[Next: Rendering Branch](wiki/Rendering Branch)
+[Next: Rendering Branch](Rendering Branch)
