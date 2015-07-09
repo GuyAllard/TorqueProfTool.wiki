@@ -29,15 +29,16 @@ As the engine cannot perform multiple ticks per frame, this tells us that the si
 
 We can examine the rendering branch in more detail by re-rooting the graph at CanvasRenderControls:  
 `torqueProfTool.py profilerDumpToFile241587.txt -r CanvasRenderControls | gprof2dot -f json | xdot -`  
+  
 [![rendering graph](images/pacific_CanvasRenderControls_thumb.png)](images/pacific_CanvasRenderControls.png?raw=true).
 
 We can see that ShadowMapPass_render is responsible for ~65% of the rendering time.  
 ![ShadowMapPass detail](images/shadowMapPass.png)  
   
-Looking at the rendering branch of the call graph, 3/4 of the cpu time was spent in functions descended from Scene_renderObjects.  
+We can also see that ~90% of the cpu time was spent within functions called by Scene_renderObjects.  
 ![Scene_renderObjects](images/renderObjects.png)  
 
-Examine this in more detail by re-rooting the graph at Scene_renderObjects:  
+Re-root the graph at Scene_renderObject to get a clearer view:  
 `torqueProfTool.py profilerDumpToFile241587.txt -r Scene_renderObjects | gprof2dot -f json | xdot -`
 
 [![rendering graph](images/pacific_Scene_renderObjects_thumb.png)](images/pacific_Scene_renderObjects.png?raw=true).  
