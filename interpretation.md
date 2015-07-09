@@ -5,7 +5,7 @@ This walkthrough is intended to highlight some of the key insights that can be o
 ### 1) Global overview  
   
 Visualizing the callgraph using the command  
-`torqueProfTool profilerDumpToFile241587.txt | gprof2dot -f json | xdot -`  
+`torqueProfTool.py profilerDumpToFile241587.txt | gprof2dot -f json | xdot -`  
 gives a call graph similar to the following  
 [![pacific call graph](images/pacific_full_thumb.png)](images/pacific_full.png?raw=true).  
   
@@ -28,6 +28,8 @@ As the engine cannot perform multiple ticks per frame, this tells us that the si
 ### 2) Rendering branch  
 
 Looking at the rendering branch of the call graph, 3/4 of the cpu time was spent in functions descended from Scene_renderObjects.  
-![scene_renderObjects](images/renderObjects.png)  
+![Scene_renderObjects](images/renderObjects.png)  
 
+We can examine this in more detail by re-rooting the graph at Scene_renderObjects:  
+`torqueProfTool.py profilerDumpToFile241587.txt -r Scene_renderObjects | gprof2dot -f json | xdot -`
 
