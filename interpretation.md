@@ -28,8 +28,10 @@ As the engine cannot perform multiple ticks per frame, this tells us that the si
 ### 2) Rendering branch  
 
 We can examine the rendering branch in more detail by re-rooting the graph at CanvasRenderControls:  
-`torqueProfTool.py profilerDumpToFile241587.txt -r CanvasRenderControls | gprof2dot -f json | xdot -`
+`torqueProfTool.py profilerDumpToFile241587.txt -r CanvasRenderControls | gprof2dot -f json | xdot -`  
 [![rendering graph](images/pacific_CanvasRenderControls_thumb.png)](images/pacific_CanvasRenderControls.png?raw=true).
+
+We can see that 
   
 Looking at the rendering branch of the call graph, 3/4 of the cpu time was spent in functions descended from Scene_renderObjects.  
 ![Scene_renderObjects](images/renderObjects.png)  
