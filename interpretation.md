@@ -54,6 +54,7 @@ The low framerate therefore appears to be due to the rendering of shadows for a 
 ## 3) Simulation branch  
 Re-root the graph at ProcessTimeEvent to get a clearer overview of the simulation:  
 `torqueProfTool.py profilerDumpToFile241587.txt -r ProcessTimeEvent | gprof2dot -f json | xdot -`  
+[![rendering graph](images/pacific_ProcessTimeEvent_thumb.png)](images/pacific_ProcessTimeEvent.png?raw=true)  
   
 Approx. 70% of the simulation time was spent within the Bullet physics system.
 ![Bullet Physics](images/bulletPhysics.png)  
