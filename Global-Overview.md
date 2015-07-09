@@ -1,1 +1,21 @@
-pass
+Visualizing the callgraph using the command  
+`torqueProfTool.py profilerDumpToFile241587.txt | gprof2dot -f json | xdot -`  
+gives a call graph similar to the following  
+[![pacific call graph](images/pacific_full_thumb.png)](images/pacific_full.png?raw=true).  
+  
+The graph as two main branches, the simulation branch which is rooted on ProcessTimeEvent, and the rendering branch which is rooted on CanvasRenderControls.  
+![Main Branches](images/main_branches.png)  
+  
+We can see straight away that the engine is spending most of its time (84%) in the rendering pipeline, with only 15% of the time spent processing the simulation.  
+  
+The metrics for this profiler dump are:  
+```
+ticks: 3343
+renders: 3343
+max framerate: 31.25
+```
+  
+This is interesting, as we see that the number of simulation ticks and the number of renders are equal, indicating that the engine rendered one frame per tick over the profiled period. We know that the simulation runs at a tick rate of 32ms per tick, so a frame must have taken at least 32ms to render.  
+  
+As the engine cannot perform multiple ticks per frame, this tells us that the simulation would not tick at the intended frequency if it is delayed by rendering.  
+  
