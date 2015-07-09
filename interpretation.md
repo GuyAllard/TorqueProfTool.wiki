@@ -21,3 +21,10 @@ renders: 3343
 max framerate: 31.25
 ```
   
+This is interesting, as we see that the number of simulation ticks and the number of renders are equal, indicating that the engine rendered one frame per tick over the profiled period. We know that the simulation runs at a tick rate of 32ms per tick, so a frame must have taken at least 32ms to render.  
+  
+As the engine cannot perform multiple ticks per frame, this tells us that the simulation would not tick at the intended frequency if it is delayed by rendering.  
+  
+### 2) Rendering branch  
+
+
