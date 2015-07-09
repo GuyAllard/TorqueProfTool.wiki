@@ -10,7 +10,7 @@ gives a call graph similar to the following
 [![pacific call graph](images/pacific_full_thumb.png)](images/pacific_full.png?raw=true).  
   
 The graph as two main branches, the simulation branch which is rooted on ProcessTimeEvent, and the rendering branch which is rooted on CanvasRenderControls.  
-![Main Branches](images/main_brances.png)  
+![Main Branches](images/main_branches.png)  
   
 We can see straight away that the engine is spending the majority of its time (84%) in the rendering pipeline, with only 15% of the time spent processing the simulation.  
   
