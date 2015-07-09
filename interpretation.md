@@ -43,8 +43,7 @@ Re-root the graph at Scene_renderObject to get a clearer view:
 
 [![rendering graph](images/pacific_Scene_renderObjects_thumb.png)](images/pacific_Scene_renderObjects.png?raw=true).  
   
-The time spent preparing objects for rendering (SceneRenderState_prepRenderImages) took ~40% of the total rendering time. Most of that 40% was spent preparing the forest item render instances.  
-  
-The time spent rendering a pass was ~60% of the total rendering time. This 60% includes the actual rendering of the forest item render instances.  
+A large amount of time was spent preparing the render instances for forest items.  
+![forest rendering](images/forestRender.png)
 
 The low framerate therefore appears to be due to the rendering of a large number of forest items. Framerate would be improved by decreasing the rendering load. Reducing the density of the forests in the level, or disabling shadows
