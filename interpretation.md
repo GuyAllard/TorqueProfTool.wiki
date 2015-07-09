@@ -33,3 +33,5 @@ Looking at the rendering branch of the call graph, 3/4 of the cpu time was spent
 We can examine this in more detail by re-rooting the graph at Scene_renderObjects:  
 `torqueProfTool.py profilerDumpToFile241587.txt -r Scene_renderObjects | gprof2dot -f json | xdot -`
 
+[![rendering graph](images/pacific_Scene_renderObjects_thumb.png)](images/pacific_Scene_renderObjects.png?raw=true).  
+  
