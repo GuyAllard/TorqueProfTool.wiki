@@ -12,7 +12,12 @@ gives a call graph similar to the following
 The graph as two main branches, the simulation branch which is rooted on ProcessTimeEvent, and the rendering branch which is rooted on CanvasRenderControls.  
 ![Main Branches](images/main_branches.png)  
   
-We can see straight away that the engine is spending the majority of its time (84%) in the rendering pipeline, with only 15% of the time spent processing the simulation.  
+We can see straight away that the engine is spending most of its time (84%) in the rendering pipeline, with only 15% of the time spent processing the simulation.  
   
-It is therefore likely that for this scenario, any performance issues are associated with bottlenecks in the rendering pipeline.  
+The metrics for this profiler dump are:  
+```
+ticks: 3343
+renders: 3343
+max framerate: 31.25
+```
   
