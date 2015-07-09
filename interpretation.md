@@ -58,4 +58,4 @@ Re-root the graph at ProcessTimeEvent to get a clearer overview of the simulatio
   
 Approx. 70% of the simulation time was spent within the Bullet physics system.
 ![Bullet Physics](images/bulletPhysics.png)  
-While the simulation load probably had little effect on framerate compared to render load in this case, it is interesting that the processing time for a player (Player_ProcessTick) was around 7% of the simulation time, so the physics system was equivalent to 10 additional players. 
+While the simulation load probably had little effect on framerate compared to render load in this case, it is interesting that the processing time for a player (Player_ProcessTick) was around 7% of the simulation time. The load due to the physics system was equivalent to that of 10 additional players. 
