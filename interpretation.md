@@ -4,3 +4,7 @@ This walkthrough is intended to highlight some of the key insights that can be o
 
 ### 1) Global overview  
   
+Visualizing the callgraph using the command
+`torqueProfTool profilerDumpToFile241587.txt | gprof2dot -f json | xdot -`
+gives a call graph similar to the following
+[![pacific call graph](images/pacific_full_thumb.png)](images/pacific_full.png?raw=true)
