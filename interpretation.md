@@ -27,11 +27,22 @@ As the engine cannot perform multiple ticks per frame, this tells us that the si
   
 ### 2) Rendering branch  
 
+We can examine the rendering branch in more detail by re-rooting the graph at CanvasRenderControls:  
+`torqueProfTool.py profilerDumpToFile241587.txt -r CanvasRenderControls | gprof2dot -f json | xdot -`  
+[![rendering graph](images/pacific_CanvasRenderControls_thumb.png)](images/pacific_CanvasRenderControls.png?raw=true).
+
+We can see that 
+  
 Looking at the rendering branch of the call graph, 3/4 of the cpu time was spent in functions descended from Scene_renderObjects.  
 ![Scene_renderObjects](images/renderObjects.png)  
 
-We can examine this in more detail by re-rooting the graph at Scene_renderObjects:  
+Examine this in more detail by re-rooting the graph at Scene_renderObjects:  
 `torqueProfTool.py profilerDumpToFile241587.txt -r Scene_renderObjects | gprof2dot -f json | xdot -`
 
 [![rendering graph](images/pacific_Scene_renderObjects_thumb.png)](images/pacific_Scene_renderObjects.png?raw=true).  
   
+The time spent preparing objects for rendering (SceneRenderState_prepRenderImages) took ~40% of the total rendering time. Most of that 40% was spent preparing the forest item render instances.  
+  
+The time spent rendering a pass was ~60% of the total rendering time. This 60% includes the actual rendering of the forest item render instances.  
+
+The low framerate therefore appears to be due to the rendering of a large number of forest items. Framerate would be improved by decreasing the rendering load. Reducing the density of the forests in the level, or disabling shadows
